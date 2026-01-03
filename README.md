@@ -38,9 +38,25 @@
 
 ---
 
+## Kubernetes Secret Setup for Docker Hub
+
+Kubernetes needs a Secret so it can automatically pull images from a private Docker Hub repository without running `docker login` on cluster nodes.
+
+### Create the Secret
+
+![Create dockerhub secret](img/create-secret-for-k8s-dockerhub.png)
+
+### Verify the Secret
+
+![Check dockerhub secret](img/check-secret.png)
+
+---
+
 ### 7. Create the Deployment manifest (deployment.yaml)
 
-![Create deployment yml](img/create-deployment-yml-8.png)
+In `deployment.yaml`, add `imagePullSecrets` so Kubernetes can authenticate to Docker Hub automatically during image pull.
+
+![Create deployment yml](img/updated-deployment-yml.png)
 
 ---
 
@@ -52,15 +68,13 @@
 
 ### 9. Apply the Deployment (kubectl apply)
 
-```bash
-kubectl apply -f deployment.yaml
-```
+![Apply deployment](img/apply-deployment-edited.png)
 
 ---
 
 ### 10. Verify that pods are running
 
-![Get pods](img/check-success-get-pods-9.png)
+![Get pods](img/check-created-pods-ufter-update-deployment.png)
 
 ---
 
@@ -72,6 +86,6 @@ kubectl apply -f deployment.yaml
 
 ### 12. Test the Service from a temporary pod (curl)
 
-![Run and get response](img/run-and-get-responce.png)
+![Run and get response](img/check-final-work.png)
 
 ---
